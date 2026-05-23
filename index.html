@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食谱管理与购物清单</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍳 食谱管理与购物清单</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="recipes">食谱列表</button>
+                <button class="tab-btn" data-tab="add-recipe">添加食谱</button>
+                <button class="tab-btn" data-tab="shopping">购物清单</button>
+            </nav>
+        </header>
+
+        <main>
+            <section id="recipes" class="tab-content active">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="搜索食谱、食材...">
+                    <select id="category-filter">
+                        <option value="">全部分类</option>
+                    </select>
+                    <button id="search-btn">搜索</button>
+                </div>
+                <div id="recipe-list" class="recipe-grid"></div>
+            </section>
+
+            <section id="add-recipe" class="tab-content">
+                <div class="form-container">
+                    <h2>添加新食谱</h2>
+                    <form id="recipe-form">
+                        <div class="form-row">
+                            <label>菜名：</label>
+                            <input type="text" name="name" required>
+                        </div>
+                        <div class="form-row">
+                            <label>分类：</label>
+                            <input type="text" name="category" placeholder="如：川菜、西餐、甜点..." required>
+                        </div>
+                        <div class="form-row">
+                            <label>难度：</label>
+                            <select name="difficulty" required>
+                                <option value="简单">简单</option>
+                                <option value="中等">中等</option>
+                                <option value="困难">困难</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <label>烹饪时间（分钟）：</label>
+                            <input type="number" name="time" min="1" required>
+                        </div>
+                        <div class="form-row">
+                            <label>份数：</label>
+                            <input type="number" name="servings" min="1" value="4" required>
+                        </div>
+                        <div class="form-row">
+                            <label>图片URL：</label>
+                            <input type="url" name="image_url" placeholder="可选">
+                        </div>
+
+                        <div class="form-section">
+                            <h3>食材列表</h3>
+                            <div id="ingredients-container"></div>
+                            <button type="button" class="add-btn" onclick="addIngredientRow()">+ 添加食材</button>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>烹饪步骤</h3>
+                            <div id="steps-container"></div>
+                            <button type="button" class="add-btn" onclick="addStepRow()">+ 添加步骤</button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">保存食谱</button>
+                            <button type="button" class="cancel-btn" onclick="resetForm()">重置</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="shopping" class="tab-content">
+                <div class="shopping-header">
+                    <h2>🛒 购物清单</h2>
+                    <div class="shopping-actions">
+                        <button onclick="toggleMergeMode()" id="merge-mode-btn">合并模式</button>
+                        <button onclick="mergeSelectedItems()" id="merge-btn" style="display:none;background:#11998e;color:white;border-color:#11998e;">合并选中</button>
+                        <button onclick="cancelMergeMode()" id="cancel-merge-btn" style="display:none;">取消合并</button>
+                        <button onclick="toggleAllItems(true)">全部勾选</button>
+                        <button onclick="toggleAllItems(false)">全部取消</button>
+                        <button onclick="exportShoppingList()">导出文本</button>
+                        <button class="danger-btn" onclick="clearShoppingList()">清空</button>
+                    </div>
+                </div>
+
+                <div class="add-manual-form">
+                    <h3>手动添加食材</h3>
+                    <div class="form-row inline">
+                        <input type="text" id="manual-name" placeholder="食材名称">
+                        <input type="number" id="manual-amount" placeholder="数量" step="0.1">
+                        <select id="manual-unit">
+                            <option value="g">g</option>
+                            <option value="kg">kg</option>
+                            <option value="ml">ml</option>
+                            <option value="个">个</option>
+                            <option value="只">只</option>
+                            <option value="勺">勺</option>
+                            <option value="汤匙">汤匙</option>
+                            <option value="杯">杯</option>
+                            <option value="把">把</option>
+                            <option value="颗">颗</option>
+                        </select>
+                        <button onclick="addManualItem()">添加</button>
+                    </div>
+                </div>
+
+                <div id="shopping-list" class="shopping-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
